@@ -1,0 +1,35 @@
+
+name: CI Calculadora
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonacion del repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Instalacion de dependencias
+        run: npm ci
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Construccion
+        run: |
+          npm run build
+          ls -lh dist/
+
+      - name: Despliegue
+        run: echo "Despliegue realizado correctamente en ambiente de pruebas"
